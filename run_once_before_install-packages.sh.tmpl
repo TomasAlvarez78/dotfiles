@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "==> Bootstrapping dependencies for {{ .chezmoi.os }}..."
+
+{{- if eq .chezmoi.os "darwin" }}
+if command -v brew >/dev/null 2>&1; then
+  FORMULAE=(
+    neovim
+    btop
+    ripgrep
+    fd
+    git-lfs
+    zsh-syntax-highlighting
+    zsh-autosuggestions
+  )
+  for pkg in "${FORMULAE[@]}"; do
+    if ! brew list --formula "$pkg" >/dev/null 2>&1; then
+      echo "==> Installing Homebrew formula: $pkg"
+      brew install "$pkg"
+    fi
+  done
+
+  CASKS=(
+    kitty
+    font-jetbrains-mono-nerd-font
+  )
+  for cask in "${CASKS[@]}"; do
+    if ! brew list --cask "$cask" >/dev/null 2>&1; then
+      echo "==> Installing Homebrew cask: $cask"
+      brew install --cask "$cask"
+    fi
+  done
+else
+  echo "Warning: Homebrew is not installed. Install it from https://brew.sh and re-run."
+fi
+{{- else if eq .chezmoi.os "linux" }}
+if command -v pacman >/dev/null 2>&1; then
+  echo "==> Installing Arch / Manjaro packages via pacman..."
+  sudo pacman -S --needed --noconfirm \
+    kitty \
+    neovim \
+    zsh \
+    btop \
+    ripgrep \
+    fd \
+    git \
+    git-lfs \
+    curl \
+    unzip \
+    zsh-syntax-highlighting \
+    zsh-autosuggestions \
+    ttf-jetbrains-mono-nerd
+else
+  echo "Warning: pacman not found. Please install kitty, neovim, zsh, btop, ripgrep, fd, zsh-syntax-highlighting, zsh-autosuggestions, and JetBrainsMono Nerd Font manually."
+fi
+{{- end }}
+
+# Install Oh My Zsh unattended if not already present
+if [ ! -d "$HOME/.oh-my-zsh" ]; then
+  echo "==> Installing Oh My Zsh..."
+  RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+fi
+
+if [ "$(basename "${SHELL:-}")" != "zsh" ] && command -v zsh >/dev/null 2>&1; then
+  echo "==> Note: Your default shell is not zsh. Run 'chsh -s $(command -v zsh)' to switch."
+fi
+
+echo "==> Bootstrap complete."

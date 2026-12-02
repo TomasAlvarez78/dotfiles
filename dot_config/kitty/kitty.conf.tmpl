@@ -1,0 +1,53 @@
+font_family JetBrainsMono Nerd Font
+font_size 14.0
+
+
+# BEGIN_KITTY_THEME
+# Catppuccin-Mocha
+include current-theme.conf
+# END_KITTY_THEME
+# --- Look ---
+background_opacity 0.85
+background_blur 30
+dynamic_background_opacity yes
+window_padding_width 10
+{{- if eq .chezmoi.os "darwin" }}
+hide_window_decorations titlebar-only
+{{- else }}
+hide_window_decorations no
+{{- end }}
+cursor_shape beam
+
+# --- Tab bar (rounded pills at the top) ---
+tab_bar_edge top
+tab_bar_style powerline
+tab_powerline_style round
+tab_bar_min_tabs 1
+tab_title_template " {index} {title} "
+
+# --- Tab shortcuts ---
+{{- if eq .chezmoi.os "darwin" }}
+map cmd+1 goto_tab 1
+map cmd+2 goto_tab 2
+map cmd+3 goto_tab 3
+map cmd+4 goto_tab 4
+map cmd+5 goto_tab 5
+map cmd+6 goto_tab 6
+map cmd+7 goto_tab 7
+map cmd+8 goto_tab 8
+map cmd+9 goto_tab -1
+map cmd+alt+right next_tab
+map cmd+alt+left  previous_tab
+{{- else }}
+map alt+1 goto_tab 1
+map alt+2 goto_tab 2
+map alt+3 goto_tab 3
+map alt+4 goto_tab 4
+map alt+5 goto_tab 5
+map alt+6 goto_tab 6
+map alt+7 goto_tab 7
+map alt+8 goto_tab 8
+map alt+9 goto_tab -1
+map ctrl+alt+right next_tab
+map ctrl+alt+left  previous_tab
+{{- end }}
