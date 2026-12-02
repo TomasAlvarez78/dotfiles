@@ -1,31 +1,50 @@
-font_family JetBrainsMono Nerd Font
-font_size 14.0
+# Kitty Configuration — Catppuccin Mocha
 
+include catppuccin-mocha.conf
 
-# BEGIN_KITTY_THEME
-# Catppuccin-Mocha
-include current-theme.conf
-# END_KITTY_THEME
-# --- Look ---
-background_opacity 0.85
-background_blur 30
-dynamic_background_opacity yes
-window_padding_width 10
+# Font
+font_family      JetBrainsMono Nerd Font
+bold_font        auto
+italic_font      auto
+bold_italic_font auto
 {{- if eq .chezmoi.os "darwin" }}
-hide_window_decorations titlebar-only
+font_size        14.0
 {{- else }}
-hide_window_decorations no
+font_size        12.0
 {{- end }}
-cursor_shape beam
 
-# --- Tab bar (rounded pills at the top) ---
-tab_bar_edge top
-tab_bar_style powerline
-tab_powerline_style round
-tab_bar_min_tabs 1
-tab_title_template " {index} {title} "
+# Look & Window integration
+background_opacity         0.85
+background_blur            30
+dynamic_background_opacity yes
+window_padding_width       10
+confirm_os_window_close    0
+enable_audio_bell          no
+remember_window_size       no
+{{- if eq .chezmoi.os "darwin" }}
+hide_window_decorations    titlebar-only
+{{- else }}
+linux_display_server       wayland
+hide_window_decorations    yes
+{{- end }}
 
-# --- Tab shortcuts ---
+# Cursor & Scrollback
+cursor_shape                beam
+cursor_blink_interval       0.5
+scrollback_lines            10000
+wheel_scroll_multiplier     5.0
+
+# Shell Integration
+shell_integration enabled
+
+# Tab Bar
+tab_bar_edge            bottom
+tab_bar_style           powerline
+tab_powerline_style     slanted
+tab_bar_min_tabs        1
+tab_title_template      " {index}: {title} "
+
+# Keybindings
 {{- if eq .chezmoi.os "darwin" }}
 map cmd+1 goto_tab 1
 map cmd+2 goto_tab 2
@@ -50,4 +69,13 @@ map alt+8 goto_tab 8
 map alt+9 goto_tab -1
 map ctrl+alt+right next_tab
 map ctrl+alt+left  previous_tab
+map ctrl+shift+c copy_to_clipboard
+map ctrl+shift+v paste_from_clipboard
+map ctrl+shift+t new_tab
+map ctrl+shift+w close_tab
+map ctrl+shift+right next_tab
+map ctrl+shift+left previous_tab
+map ctrl+equal change_font_size all +1.0
+map ctrl+minus change_font_size all -1.0
+map ctrl+0 change_font_size all 0
 {{- end }}

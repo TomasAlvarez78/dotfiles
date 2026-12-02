@@ -10,9 +10,16 @@ if command -v brew >/dev/null 2>&1; then
     btop
     ripgrep
     fd
+    fzf
+    eza
+    bat
+    zoxide
+    lazygit
+    starship
     git-lfs
     zsh-syntax-highlighting
     zsh-autosuggestions
+    zsh-history-substring-search
   )
   for pkg in "${FORMULAE[@]}"; do
     if ! brew list --formula "$pkg" >/dev/null 2>&1; then
@@ -36,7 +43,7 @@ else
 fi
 {{- else if eq .chezmoi.os "linux" }}
 if command -v pacman >/dev/null 2>&1; then
-  echo "==> Installing Arch / Manjaro packages via pacman..."
+  echo "==> Installing Arch / CachyOS packages via pacman..."
   sudo pacman -S --needed --noconfirm \
     kitty \
     neovim \
@@ -44,20 +51,27 @@ if command -v pacman >/dev/null 2>&1; then
     btop \
     ripgrep \
     fd \
+    fzf \
+    eza \
+    bat \
+    zoxide \
+    lazygit \
+    starship \
     git \
     git-lfs \
     curl \
     unzip \
     zsh-syntax-highlighting \
     zsh-autosuggestions \
+    zsh-history-substring-search \
     ttf-jetbrains-mono-nerd
 else
-  echo "Warning: pacman not found. Please install kitty, neovim, zsh, btop, ripgrep, fd, zsh-syntax-highlighting, zsh-autosuggestions, and JetBrainsMono Nerd Font manually."
+  echo "Warning: pacman not found. Please install kitty, neovim, zsh, starship, btop, ripgrep, fd, fzf, eza, bat, zoxide, lazygit, zsh-syntax-highlighting, zsh-autosuggestions, zsh-history-substring-search, and JetBrainsMono Nerd Font manually."
 fi
 {{- end }}
 
-# Install Oh My Zsh unattended if not already present
-if [ ! -d "$HOME/.oh-my-zsh" ]; then
+# Install Oh My Zsh unattended if not already present (user or system path)
+if [ ! -d "$HOME/.oh-my-zsh" ] && [ ! -d "/usr/share/oh-my-zsh" ]; then
   echo "==> Installing Oh My Zsh..."
   RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 fi
