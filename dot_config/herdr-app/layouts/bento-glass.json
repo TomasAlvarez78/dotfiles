@@ -1,0 +1,570 @@
+{
+  "id": "root",
+  "title": "Bento Glass",
+  "preview": "layouts/bento-glass.svg",
+  "type": "row",
+  "background": "#00000000",
+  "window_blur": true,
+  "terminal_opacity": 0.0,
+  "colors": {
+    "background": "#00000000",
+    "canvas": "#00000000",
+    "chrome": "#181825d9",
+    "surface": "#181825d9"
+  },
+  "padding": 8,
+  "gap": 8,
+  "titlebar": "none",
+  "traffic_lights": [
+    20,
+    23
+  ],
+  "terminal_padding": [
+    6,
+    16
+  ],
+  "options": {
+    "card_opacity": {
+      "kind": "choice",
+      "label": "Card opacity",
+      "description": "Opacity of interactive cards and terminals over the blurred desktop.",
+      "default": "85",
+      "choices": [
+        { "value": "55", "label": "55%" },
+        { "value": "70", "label": "70%" },
+        { "value": "80", "label": "80%" },
+        { "value": "85", "label": "85%" },
+        { "value": "92", "label": "92%" },
+        { "value": "100", "label": "Solid" }
+      ],
+      "set": {
+        "55": {
+          "sidebar-top": { "background": "#1818258c" },
+          "spaces": { "background": "#1818258c" },
+          "agents": { "background": "#1818258c" },
+          "sidebar-footer": { "background": "#1818258c" },
+          "tabs": { "background": "#1818258c" },
+          "main": { "content": { "pane": { "background": "#1e1e2e8c" } } },
+          "panel": { "background": "#1e1e2e8c" }
+        },
+        "70": {
+          "sidebar-top": { "background": "#181825b3" },
+          "spaces": { "background": "#181825b3" },
+          "agents": { "background": "#181825b3" },
+          "sidebar-footer": { "background": "#181825b3" },
+          "tabs": { "background": "#181825b3" },
+          "main": { "content": { "pane": { "background": "#1e1e2eb3" } } },
+          "panel": { "background": "#1e1e2eb3" }
+        },
+        "80": {
+          "sidebar-top": { "background": "#181825cc" },
+          "spaces": { "background": "#181825cc" },
+          "agents": { "background": "#181825cc" },
+          "sidebar-footer": { "background": "#181825cc" },
+          "tabs": { "background": "#181825cc" },
+          "main": { "content": { "pane": { "background": "#1e1e2ecc" } } },
+          "panel": { "background": "#1e1e2ecc" }
+        },
+        "92": {
+          "sidebar-top": { "background": "#181825eb" },
+          "spaces": { "background": "#181825eb" },
+          "agents": { "background": "#181825eb" },
+          "sidebar-footer": { "background": "#181825eb" },
+          "tabs": { "background": "#181825eb" },
+          "main": { "content": { "pane": { "background": "#1e1e2eeb" } } },
+          "panel": { "background": "#1e1e2eeb" }
+        },
+        "100": {
+          "sidebar-top": { "background": "#181825" },
+          "spaces": { "background": "#181825" },
+          "agents": { "background": "#181825" },
+          "sidebar-footer": { "background": "#181825" },
+          "tabs": { "background": "#181825" },
+          "main": { "content": { "pane": { "background": "#1e1e2e" } } },
+          "panel": { "background": "#1e1e2e" }
+        }
+      }
+    },
+    "backdrop_tint": {
+      "kind": "choice",
+      "label": "Backdrop",
+      "description": "Transparency of the background behind and between cards.",
+      "default": "0",
+      "choices": [
+        { "value": "0", "label": "Clear" },
+        { "value": "20", "label": "20%" },
+        { "value": "45", "label": "45%" },
+        { "value": "75", "label": "75%" },
+        { "value": "100", "label": "Solid" }
+      ],
+      "set": {
+        "20": { "root": { "background": "#11111b33" } },
+        "45": { "root": { "background": "#11111b73" } },
+        "75": { "root": { "background": "#11111bbf" } },
+        "100": { "root": { "background": "#11111b" } }
+      }
+    },
+    "focus_border": {
+      "kind": "choice",
+      "label": "Focused terminal border",
+      "description": "Border color and weight for the focused terminal.",
+      "default": "mauve",
+      "choices": [
+        { "value": "mauve", "label": "Mauve" },
+        { "value": "mauve_bold", "label": "Mauve 2px" },
+        { "value": "lavender", "label": "Lavender" },
+        { "value": "blue", "label": "Blue" },
+        { "value": "green", "label": "Green" },
+        { "value": "peach", "label": "Yellow" }
+      ],
+      "set": {
+        "mauve_bold": { "main": { "content": { "pane": { "focus": { "width": 2, "color": "accent" } } } } },
+        "lavender": { "main": { "content": { "pane": { "focus": { "width": 1.5, "color": "ring" } } } } },
+        "blue": { "main": { "content": { "pane": { "focus": { "width": 1.5, "color": "ansi4" } } } } },
+        "green": { "main": { "content": { "pane": { "focus": { "width": 1.5, "color": "ansi2" } } } } },
+        "peach": { "main": { "content": { "pane": { "focus": { "width": 1.5, "color": "ansi3" } } } } }
+      }
+    },
+    "inactive_border": {
+      "kind": "choice",
+      "label": "Unfocused & card borders",
+      "description": "Border color for unfocused terminals and UI cards.",
+      "default": "dim",
+      "choices": [
+        { "value": "dim", "label": "Overlay0" },
+        { "value": "subtle", "label": "Subtle" },
+        { "value": "light", "label": "Light" },
+        { "value": "lavender", "label": "Lavender" },
+        { "value": "none", "label": "None" }
+      ],
+      "set": {
+        "subtle": {
+          "sidebar-top": { "border": { "width": 1, "color": "border" } },
+          "spaces": { "border": { "width": 1, "color": "border" } },
+          "agents": { "border": { "width": 1, "color": "border" } },
+          "sidebar-footer": { "border": { "width": 1, "color": "border" } },
+          "tabs": { "border": { "width": 1, "color": "border" } },
+          "main": { "content": { "pane": { "border": { "width": 1, "color": "border" } } } },
+          "panel": { "border": { "width": 1, "color": "border" } }
+        },
+        "light": {
+          "sidebar-top": { "border": { "width": 1, "color": "muted" } },
+          "spaces": { "border": { "width": 1, "color": "muted" } },
+          "agents": { "border": { "width": 1, "color": "muted" } },
+          "sidebar-footer": { "border": { "width": 1, "color": "muted" } },
+          "tabs": { "border": { "width": 1, "color": "muted" } },
+          "main": { "content": { "pane": { "border": { "width": 1, "color": "muted" } } } },
+          "panel": { "border": { "width": 1, "color": "muted" } }
+        },
+        "lavender": {
+          "sidebar-top": { "border": { "width": 1, "color": "ring" } },
+          "spaces": { "border": { "width": 1, "color": "ring" } },
+          "agents": { "border": { "width": 1, "color": "ring" } },
+          "sidebar-footer": { "border": { "width": 1, "color": "ring" } },
+          "tabs": { "border": { "width": 1, "color": "ring" } },
+          "main": { "content": { "pane": { "border": { "width": 1, "color": "ring" } } } },
+          "panel": { "border": { "width": 1, "color": "ring" } }
+        },
+        "none": {
+          "sidebar-top": { "border": null },
+          "spaces": { "border": null },
+          "agents": { "border": null },
+          "sidebar-footer": { "border": null },
+          "tabs": { "border": null },
+          "main": { "content": { "pane": { "border": null } } },
+          "panel": { "border": null }
+        }
+      }
+    },
+    "inactive_veil": {
+      "kind": "choice",
+      "label": "Unfocused dim",
+      "description": "Subtle fade over unfocused split terminals.",
+      "default": "15",
+      "choices": [
+        { "value": "0", "label": "Off" },
+        { "value": "15", "label": "15%" },
+        { "value": "30", "label": "30%" },
+        { "value": "45", "label": "45%" }
+      ],
+      "set": {
+        "0": { "main": { "content": { "pane": { "veil": 0 } } } },
+        "30": { "main": { "content": { "pane": { "veil": 0.3 } } } },
+        "45": { "main": { "content": { "pane": { "veil": 0.45 } } } }
+      }
+    },
+    "gap_size": {
+      "kind": "choice",
+      "label": "Gap size",
+      "description": "Transparent space between cards and panes.",
+      "default": "8",
+      "choices": [
+        { "value": "4", "label": "4 px" },
+        { "value": "6", "label": "6 px" },
+        { "value": "8", "label": "8 px" },
+        { "value": "12", "label": "12 px" },
+        { "value": "16", "label": "16 px" }
+      ],
+      "set": {
+        "4": {
+          "root": { "padding": 4, "gap": 4 },
+          "sidebar": { "gap": 4 },
+          "sidebar-lists": { "gap": 4 },
+          "work": { "gap": 4 },
+          "sheet": { "gap": 4 },
+          "main": { "content": { "pane": { "gap": 4 } } }
+        },
+        "6": {
+          "root": { "padding": 6, "gap": 6 },
+          "sidebar": { "gap": 6 },
+          "sidebar-lists": { "gap": 6 },
+          "work": { "gap": 6 },
+          "sheet": { "gap": 6 },
+          "main": { "content": { "pane": { "gap": 6 } } }
+        },
+        "12": {
+          "root": { "padding": 12, "gap": 12 },
+          "sidebar": { "gap": 12 },
+          "sidebar-lists": { "gap": 12 },
+          "work": { "gap": 12 },
+          "sheet": { "gap": 12 },
+          "main": { "content": { "pane": { "gap": 12 } } }
+        },
+        "16": {
+          "root": { "padding": 16, "gap": 16 },
+          "sidebar": { "gap": 16 },
+          "sidebar-lists": { "gap": 16 },
+          "work": { "gap": 16 },
+          "sheet": { "gap": 16 },
+          "main": { "content": { "pane": { "gap": 16 } } }
+        }
+      }
+    },
+    "card_radius": {
+      "kind": "choice",
+      "label": "Card radius",
+      "description": "Corner roundness for cards and terminal panes.",
+      "default": "11",
+      "choices": [
+        { "value": "0", "label": "Square" },
+        { "value": "6", "label": "6 px" },
+        { "value": "11", "label": "11 px" },
+        { "value": "16", "label": "16 px" }
+      ],
+      "set": {
+        "0": {
+          "sidebar-top": { "radius": 0 },
+          "spaces": { "radius": 0 },
+          "agents": { "radius": 0 },
+          "sidebar-footer": { "radius": 0 },
+          "tabs": { "radius": 0 },
+          "main": { "content": { "pane": { "radius": 0 } } },
+          "panel": { "radius": 0 }
+        },
+        "6": {
+          "sidebar-top": { "radius": 6 },
+          "spaces": { "radius": 6 },
+          "agents": { "radius": 6 },
+          "sidebar-footer": { "radius": 6 },
+          "tabs": { "radius": 6 },
+          "main": { "content": { "pane": { "radius": 6 } } },
+          "panel": { "radius": 6 }
+        },
+        "16": {
+          "sidebar-top": { "radius": 16 },
+          "spaces": { "radius": 16 },
+          "agents": { "radius": 16 },
+          "sidebar-footer": { "radius": 16 },
+          "tabs": { "radius": 16 },
+          "main": { "content": { "pane": { "radius": 16 } } },
+          "panel": { "radius": 16 }
+        }
+      }
+    },
+    "sidebar_button": {
+      "kind": "choice",
+      "label": "Sidebar button",
+      "description": "What clicking the sidebar button does.",
+      "default": "rail",
+      "choices": [
+        {
+          "value": "rail",
+          "label": "Fold to rail"
+        },
+        {
+          "value": "hide",
+          "label": "Hide"
+        }
+      ]
+    },
+    "space_marks": {
+      "kind": "choice",
+      "label": "Space marks",
+      "description": "How spaces are marked in the sidebar.",
+      "default": "letter",
+      "choices": [
+        {
+          "value": "color",
+          "label": "Color"
+        },
+        {
+          "value": "letter",
+          "label": "Letter"
+        }
+      ]
+    },
+    "helpers": {
+      "kind": "choice",
+      "label": "Helpers",
+      "description": "How an agent's helpers start in the agents list.",
+      "default": "show",
+      "choices": [
+        {
+          "value": "show",
+          "label": "Show"
+        },
+        {
+          "value": "folded",
+          "label": "Folded"
+        }
+      ]
+    }
+  },
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "background": "#00000000",
+      "gap": 8,
+      "size": {
+        "px": 268
+      },
+      "min": 44,
+      "max": 480,
+      "resizable": false,
+      "children": [
+        {
+          "id": "sidebar-top",
+          "type": "block",
+          "background": "chrome",
+          "radius": 11,
+          "border": {
+            "width": 1,
+            "color": "dim"
+          },
+          "content": {
+            "mod": "sheet-side",
+            "props": {
+              "part": "top"
+            }
+          },
+          "size": {
+            "px": 42
+          },
+          "window_drag": true
+        },
+        {
+          "id": "sidebar-lists",
+          "type": "column",
+          "background": "#00000000",
+          "gap": 8,
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "background": "chrome",
+              "radius": 11,
+              "border": {
+                "width": 1,
+                "color": "dim"
+              },
+              "padding": [
+                6,
+                0
+              ],
+              "content": {
+                "mod": "sheet-side",
+                "props": {
+                  "part": "spaces"
+                }
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            },
+            {
+              "id": "agents",
+              "type": "block",
+              "background": "chrome",
+              "radius": 11,
+              "border": {
+                "width": 1,
+                "color": "dim"
+              },
+              "padding": [
+                2,
+                0
+              ],
+              "content": {
+                "mod": "sheet-side",
+                "props": {
+                  "part": "agents"
+                }
+              },
+              "size": {
+                "weight": 1
+              },
+              "min": 90
+            }
+          ]
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "background": "chrome",
+          "radius": 11,
+          "border": {
+            "width": 1,
+            "color": "dim"
+          },
+          "content": {
+            "mod": "sheet-side",
+            "props": {
+              "part": "foot"
+            }
+          },
+          "size": {
+            "px": 36
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "background": "#00000000",
+      "gap": 8,
+      "resizable": false,
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "background": "chrome",
+          "radius": 11,
+          "border": {
+            "width": 1,
+            "color": "dim"
+          },
+          "size": {
+            "px": 42
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "sheet-tabs-custom",
+            "props": {
+              "centered": true
+            }
+          }
+        },
+        {
+          "id": "sheet",
+          "type": "row",
+          "background": "#00000000",
+          "gap": 8,
+          "children": [
+            {
+              "id": "main",
+              "type": "block",
+              "background": "#00000000",
+              "content": {
+                "tab": "active",
+                "pane": {
+                  "header": {
+                    "content": {
+                      "mod": "sheet-pane"
+                    },
+                    "height": 32
+                  },
+                  "background": "#1e1e2ed9",
+                  "border": {
+                    "width": 1,
+                    "color": "dim"
+                  },
+                  "focus": {
+                    "width": 1.5,
+                    "color": "accent"
+                  },
+                  "focus_lone": true,
+                  "veil": 0.15,
+                  "radius": 11,
+                  "gap": 8,
+                  "lone": true
+                }
+              }
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "background": "#1e1e2ed9",
+              "radius": 11,
+              "border": {
+                "width": 1,
+                "color": "dim"
+              },
+              "hidden": true,
+              "size": {
+                "px": 368
+              },
+              "min": 280,
+              "max": 900,
+              "children": [
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "active": "files",
+                  "children": [
+                    {
+                      "id": "files",
+                      "type": "block",
+                      "content": {
+                        "mod": "files",
+                        "props": {
+                          "bare": true
+                        }
+                      }
+                    },
+                    {
+                      "id": "changes",
+                      "type": "block",
+                      "content": {
+                        "mod": "changes",
+                        "props": {
+                          "bare": true
+                        }
+                      }
+                    },
+                    {
+                      "id": "pr-reviews",
+                      "type": "block",
+                      "content": {
+                        "mod": "pr-reviews"
+                      }
+                    },
+                    {
+                      "id": "agenttrail",
+                      "type": "block",
+                      "content": {
+                        "mod": "agenttrail"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

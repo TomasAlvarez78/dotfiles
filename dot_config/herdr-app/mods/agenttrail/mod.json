@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "size": 340,
+  "title": "Agenttrail Map",
+  "palette": [
+    {
+      "title": "Show Agenttrail Map panel",
+      "command": "layout.select",
+      "args": { "stack": "panel-body", "child": "agenttrail" },
+      "words": "map graph plan"
+    }
+  ]
+}

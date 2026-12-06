@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "size": 400,
+  "title": "PR Reviews",
+  "palette": [
+    {
+      "title": "Show PR Reviews panel",
+      "command": "layout.select",
+      "args": { "stack": "panel-body", "child": "pr-reviews" },
+      "words": "github pull request review"
+    }
+  ]
+}

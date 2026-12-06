@@ -1,0 +1,43 @@
+{
+  "layouts": {
+    "main": {
+      "pane_gaps": "4",
+      "sidebar_button": "rail",
+      "space_marks": "letter",
+      "helpers": "show"
+    },
+    "main-insights": {
+      "pane_gaps": "4",
+      "sidebar_button": "rail",
+      "space_marks": "letter",
+      "helpers": "show"
+    },
+    "bento-glass": {
+      "backdrop_tint": "0",
+      "card_opacity": "80",
+      "focus_border": "mauve",
+      "inactive_border": "lavender",
+      "inactive_veil": "15",
+      "gap_size": "4",
+      "card_radius": "11"
+    }
+  },
+{{- if eq .chezmoi.os "darwin" }}
+  "zoom": 1.2000000476837158,
+  "font_size": 14,
+{{- else }}
+  "zoom": 1,
+  "font_size": 12,
+{{- end }}
+  "sounds": {
+    "enabled": true
+  },
+  "font": "JetBrainsMono Nerd Font",
+  "font_ligatures": false,
+  "terminal_rtl": false,
+  "terminal_line_height": 1,
+  "terminal_cell_width": 1,
+  "terminal_scroll_speed": 1,
+  "minimum_contrast": 1,
+  "theme": "catppuccin-mocha"
+}
